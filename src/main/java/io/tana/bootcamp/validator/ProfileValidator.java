@@ -1,3 +1,4 @@
+
 package io.tana.bootcamp.validator;
 
 /**
@@ -18,5 +19,22 @@ public class ProfileValidator {
             return false;
         }
         return user.getSettings().getNotifications();
+    }
+
+    /**
+     * Returns a readable label for the user's notification setting.
+     */
+    public static String notificationLabel(User user) {
+        if (user == null
+                || user.getSettings() == null
+                || user.getSettings().getNotifications() == null) {
+            return "not set";
+        }
+
+        if (user.getSettings().getNotifications()) {
+            return "on";
+        }
+
+        return "off";
     }
 }
